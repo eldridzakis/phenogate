@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phenogate"
+version = "0.1.0"
+description = "Variance-stabilized null-envelope clustering and outlier-preserving feature selection for tabular AutoML."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "scikit-learn>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pandas>=2.0.0",
+    "lightgbm>=4.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phenogate"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
